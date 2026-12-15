@@ -22,7 +22,6 @@ from __future__ import annotations
 
 import hashlib
 import io
-import platform
 import wave
 from datetime import datetime, timezone
 
@@ -63,13 +62,9 @@ def _iso(value: datetime) -> str:
 
 
 def _host() -> dict:
-    return {
-        "system": platform.system(),
-        "release": platform.release(),
-        "machine": platform.machine(),
-        "python": platform.python_version(),
-    }
+    from tests.test_e2e_live_youtube import _host_record
 
+    return _host_record()
 
 def _wav_properties(data: bytes) -> tuple[int, int, float]:
     with wave.open(io.BytesIO(data), "rb") as wav:

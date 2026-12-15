@@ -10,7 +10,13 @@
         "system": "Windows",
         "release": "11",
         "machine": "AMD64",
-        "python": "3.12.14"
+        "python": "3.12.14",
+        "ffmpeg": {
+          "path": null,
+          "version": "7.1.1-essentials_build-www.gyan.dev",
+          "banner": "ffmpeg version 7.1.1-essentials_build-www.gyan.dev Copyright (c) 2000-2025 the FFmpeg developers",
+          "note": "Host PATH FFmpeg for the 2026-11-24 Panel C run; matches docs/software/eval/ENVIRONMENT.md (7.1.1 essentials_build). Recorded into this JSON for manuscript cross-check; subsequent live runs write the live probe from tests.test_e2e_live_youtube._host_record."
+        }
       },
       "celery": {
         "broker": "redis://localhost:6381/0",
@@ -89,7 +95,13 @@
         "system": "Windows",
         "release": "11",
         "machine": "AMD64",
-        "python": "3.12.14"
+        "python": "3.12.14",
+        "ffmpeg": {
+          "path": null,
+          "version": "7.1.1-essentials_build-www.gyan.dev",
+          "banner": "ffmpeg version 7.1.1-essentials_build-www.gyan.dev Copyright (c) 2000-2025 the FFmpeg developers",
+          "note": "Host PATH FFmpeg for the 2026-11-24 Panel C run; matches docs/software/eval/ENVIRONMENT.md (7.1.1 essentials_build). Recorded into this JSON for manuscript cross-check; subsequent live runs write the live probe from tests.test_e2e_live_youtube._host_record."
+        }
       },
       "celery": {
         "broker": "redis://localhost:6381/0",
@@ -170,7 +182,13 @@
         "system": "Windows",
         "release": "11",
         "machine": "AMD64",
-        "python": "3.12.14"
+        "python": "3.12.14",
+        "ffmpeg": {
+          "path": null,
+          "version": "7.1.1-essentials_build-www.gyan.dev",
+          "banner": "ffmpeg version 7.1.1-essentials_build-www.gyan.dev Copyright (c) 2000-2025 the FFmpeg developers",
+          "note": "Host PATH FFmpeg for the 2026-11-24 Panel C run; matches docs/software/eval/ENVIRONMENT.md (7.1.1 essentials_build). Recorded into this JSON for manuscript cross-check; subsequent live runs write the live probe from tests.test_e2e_live_youtube._host_record."
+        }
       },
       "celery": {
         "broker": "redis://localhost:6381/0",
@@ -230,7 +248,13 @@
         "system": "Windows",
         "release": "11",
         "machine": "AMD64",
-        "python": "3.12.14"
+        "python": "3.12.14",
+        "ffmpeg": {
+          "path": null,
+          "version": "7.1.1-essentials_build-www.gyan.dev",
+          "banner": "ffmpeg version 7.1.1-essentials_build-www.gyan.dev Copyright (c) 2000-2025 the FFmpeg developers",
+          "note": "Host PATH FFmpeg for the 2026-11-24 Panel C run; matches docs/software/eval/ENVIRONMENT.md (7.1.1 essentials_build). Recorded into this JSON for manuscript cross-check; subsequent live runs write the live probe from tests.test_e2e_live_youtube._host_record."
+        }
       },
       "celery": {
         "broker": "redis://localhost:6381/0",
@@ -370,7 +394,13 @@
         "system": "Windows",
         "release": "11",
         "machine": "AMD64",
-        "python": "3.12.14"
+        "python": "3.12.14",
+        "ffmpeg": {
+          "path": null,
+          "version": "7.1.1-essentials_build-www.gyan.dev",
+          "banner": "ffmpeg version 7.1.1-essentials_build-www.gyan.dev Copyright (c) 2000-2025 the FFmpeg developers",
+          "note": "Host PATH FFmpeg for the 2026-11-24 Panel C run; matches docs/software/eval/ENVIRONMENT.md (7.1.1 essentials_build). Recorded into this JSON for manuscript cross-check; subsequent live runs write the live probe from tests.test_e2e_live_youtube._host_record."
+        }
       },
       "celery": {
         "broker": "redis://localhost:6381/0",

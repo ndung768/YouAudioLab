@@ -132,6 +132,39 @@ def _ffmpeg_available() -> bool:
     return shutil.which("ffmpeg") is not None
 
 
+def _ffmpeg_host_info() -> dict[str, str | None]:
+    """Probe PATH FFmpeg for live-acceptance host records (Panel C)."""
+    path = shutil.which("ffmpeg")
+    if not path:
+        return {"path": None, "version": None, "banner": None}
+    try:
+        proc = subprocess.run(
+            [path, "-version"],
+            check=False,
+            capture_output=True,
+            text=True,
+            timeout=15,
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        return {"path": path, "version": None, "banner": None}
+    banner = (proc.stdout or proc.stderr or "").splitlines()
+    first = banner[0].strip() if banner else ""
+    version = None
+    if first.lower().startswith("ffmpeg version "):
+        version = first.split()[2]
+    return {"path": path, "version": version, "banner": first or None}
+
+
+def _host_record() -> dict:
+    """OS/Python/FFmpeg snapshot written into live_acceptance_results.json."""
+    return {
+        "system": platform.system(),
+        "release": platform.release(),
+        "machine": platform.machine(),
+        "python": platform.python_version(),
+        "ffmpeg": _ffmpeg_host_info(),
+    }
+
 def _broker_reachable(broker_url: str) -> bool:
     parsed = urlparse(broker_url)
     try:
@@ -544,12 +577,7 @@ def test_live_youtube_celery_worker_full_flow(case, project, user, settings, tmp
             case.key,
             {
                 "ran_at_utc": datetime.now(timezone.utc).isoformat(),
-                "host": {
-                    "system": platform.system(),
-                    "release": platform.release(),
-                    "machine": platform.machine(),
-                    "python": platform.python_version(),
-                },
+                "host": _host_record(),
                 "celery": {
                     "broker": _redact(settings.CELERY_BROKER_URL),
                     "queue": queue_name,

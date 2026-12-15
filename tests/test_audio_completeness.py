@@ -51,3 +51,12 @@ def test_wrong_sample_rate_or_channels_are_format_mismatch():
     assert audio_incomplete_reason(stereo, **expected) == "AUDIO_FORMAT_MISMATCH"
     matching = pcm_wav_bytes(duration_seconds=2.0, sample_rate_hz=16000, channels=1)
     assert audio_incomplete_reason(matching, **expected) is None
+
+
+def test_wrong_sample_width_is_format_mismatch():
+    """Publish requires 16-bit PCM; an 8-bit WAV must not pass as verified."""
+    expected = dict(expected_duration_seconds=2.0, expected_sample_rate_hz=16000, expected_channels=1)
+    eight_bit = pcm_wav_bytes(
+        duration_seconds=2.0, sample_rate_hz=16000, channels=1, sample_width=1
+    )
+    assert audio_incomplete_reason(eight_bit, **expected) == "AUDIO_FORMAT_MISMATCH"
